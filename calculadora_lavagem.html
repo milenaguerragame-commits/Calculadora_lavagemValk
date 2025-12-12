@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Limpadores</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #4f46e5, #3b82f6);
+      padding: 40px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      max-width: 420px;
+      width: 100%;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 26px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 10px;
+    }
+    input {
+      border: 2px solid #d1d5db;
+      transition: 0.3s;
+    }
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 5px rgba(59,130,246,0.5);
+      outline: none;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    button:hover {
+      background: #1e40af;
+      transform: scale(1.03);
+    }
+    .resultado {
+      margin-top: 18px;
+      padding: 12px;
+      background: #e0f2fe;
+      border-left: 5px solid #0284c7;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Calculadora de Limpadores</h2>
+
+    <label>Valor total para lavar:</label>
+    <input type="number" id="valorTotal" placeholder="Ex: 500000" />
+
+    <label>Limpadores necessários por lote:</label>
+    <input type="number" id="limpadoresPorLote" value="5" />
+
+    <label>Tamanho do lote:</label>
+    <input type="number" id="tamanhoLote" value="30000" />
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      let valorTotal = Number(document.getElementById('valorTotal').value);
+      let limpadoresPorLote = Number(document.getElementById('limpadoresPorLote').value);
+      let tamanhoLote = Number(document.getElementById('tamanhoLote').value);
+
+      if (!valorTotal || !limpadoresPorLote || !tamanhoLote) {
+        document.getElementById('resultado').innerText = 'Preencha todos os campos corretamente!';
+        return;
+      }
+
+      let lotes = Math.ceil(valorTotal / tamanhoLote);
+      let totalLimpadores = lotes * limpadoresPorLote;
+
+      document.getElementById('resultado').innerText = 
+        `Você precisa de ${totalLimpadores} limpadores para lavar ${valorTotal}.`;
+    }
+  </script>
+</body>
+</html>
