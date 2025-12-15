@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Porcentagens</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #14090C, #000000);
+      padding: 40px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #000000;
+    }
+    .card {
+      background: #FFFEFF;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+      max-width: 420px;
+      width: 100%;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 26px;
+      color: #14090C;
+    }
+    label {
+      font-weight: 600;
+      color: #14090C;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 16px;
+      border-radius: 10px;
+    }
+    input {
+      border: 2px solid #14090C;
+      transition: 0.3s;
+      color: #000000;
+    }
+    input:focus {
+      border-color: #FE2F7B;
+      box-shadow: 0 0 6px rgba(254,47,123,0.6);
+      outline: none;
+    }
+    button {
+      background: #FE2F7B;
+      color: #FFFEFF;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    button:hover {
+      background: #14090C;
+      transform: scale(1.03);
+    }
+    .resultado {
+      margin-top: 18px;
+      padding: 14px;
+      background: rgba(254,47,123,0.12);
+      border-left: 5px solid #FE2F7B;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #14090C;
+    }
+    .linha {
+      margin-top: 8px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Painel de Porcentagens</h2>
+
+    <label>Valor total:</label>
+    <input type="number" id="valor" placeholder="Ex: 300000" />
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="resultado" id="resultado">
+      <div class="linha" id="p25"></div>
+      <div class="linha" id="p30"></div>
+    </div>
+  </div>
+
+  <script>
+    function formatar(valor) {
+      return valor.toLocaleString('pt-BR');
+    }
+
+    function calcular() {
+      let valor = Number(document.getElementById('valor').value);
+
+      if (valor <= 0) {
+        document.getElementById('p25').innerText = 'Informe um valor válido.';
+        document.getElementById('p30').innerText = '';
+        return;
+      }
+
+      let valor25 = valor * 0.25;
+      let valor30 = valor * 0.30;
+
+      document.getElementById('p25').innerText = `25%: ${formatar(valor25)} | Cliente: ${formatar(valor - valor25)}`;
+      document.getElementById('p30').innerText = `30%: ${formatar(valor30)} | Cliente: ${formatar(valor - valor30)}`;
+    }
+  </script>
+</body>
+</html>
