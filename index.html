@@ -33,8 +33,11 @@
     label {
       font-weight: 600;
       color: #14090C;
+      display: block;
+      margin: 10px 0 4px 2px;
     }
     input, button {
+      box-sizing: border-box;
       width: 100%;
       padding: 12px;
       margin: 12px 0;
@@ -98,7 +101,10 @@
 
   <script>
     function formatar(valor) {
-      return valor.toLocaleString('pt-BR');
+      return valor.toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
     }
 
     function calcular() {
